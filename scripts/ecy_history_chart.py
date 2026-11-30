@@ -1,8 +1,13 @@
-"""Shiller's excess CAPE yield each January, 1881-2026, with its median to date (output/regimes/ecy_history.png)."""
+"""Shiller's excess CAPE yield each January, 1881-2026, with its median to date, overlaid with the S&P 500's real total
+return: each calendar year (bars, right axis) and annualised over the next 10 years from that January (line).
+Returns from Shiller's monthly data (github.com/datasets/s-and-p-500, path in argv[1]), January to January.
+Outputs output/regimes/ecy_history.png and ecy_vs_returns.png"""
+import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,4 +40,38 @@ fig.text(0.01, 0.01, "ECY = 1/CAPE − (10-year Treasury yield − annualised CP
          "median to date (stocks dear vs bonds).\nSource: Shiller ie_data.xls to 2023; same formula with updated inputs for 2024–2026.",
          fontsize=8, color=MUTED)
 fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(ROOT / "output/regimes/ecy_history.png", dpi=150)
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from regimes import monthly  # noqa: E402
+m = monthly(sys.argv[1])["r"]
+jan = (1 + m).cumprod()
+jan = jan[jan.index.month == 1]
+jan.index = jan.index.year
+ann = (jan.shift(-1) / jan - 1) * 100                                   # Jan y -> Jan y+1
+fwd10 = ((jan.shift(-10) / jan) ** 0.1 - 1) * 100                       # Jan y -> Jan y+10, annualised
+fig, ax = plt.subplots(figsize=(13, 6.2))
+ax2 = ax.twinx()
+ax2.bar(ann.index, ann, width=0.8, color=[ACCENT if v >= 0 else "#c0703a" for v in ann.fillna(0)], alpha=0.22, lw=0)
+ax2.set_ylim(-60, 60); ax2.set_ylabel("S&P 500 real return that year (bars), %", color=MUTED)
+ax2.spines["right"].set_visible(True); ax2.spines["top"].set_visible(False)
+ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
+ax.plot(e.index, e, color=INK, lw=1.8, label="Excess CAPE yield, January")
+ax.plot(med.index, med, color=INK, lw=1, ls=":", label="ECY median to date")
+ax.plot(fwd10.index, fwd10, color=ACCENT, lw=2.2, label="S&P 500 real return over the next 10 years, a year")
+ax.axhline(0, color=GRID, lw=1)
+ax.set_ylim(-6, 24); ax.set_xlim(1879, 2029); ax.set_ylabel("% a year (lines)")
+ax.grid(axis="y", color=GRID, lw=0.6)
+ok = e.index.intersection(fwd10.dropna().index)
+c_all = np.corrcoef(e.loc[ok], fwd10.loc[ok])[0, 1]
+post = ok[ok >= 1946]
+c_post = np.corrcoef(e.loc[post], fwd10.loc[post])[0, 1]
+c_ann = np.corrcoef(e.loc[e.index.intersection(ann.dropna().index)], ann.loc[e.index.intersection(ann.dropna().index)])[0, 1]
+ax.legend(frameon=False, fontsize=9, loc="upper right")
+ax.set_title(f"ECY tracks the next decade's stock returns (correlation {c_all:.2f}; {c_post:.2f} since 1946), not the next year's ({c_ann:.2f})",
+             loc="left", fontsize=12, color=INK)
+fig.text(0.01, 0.01, "Lines: ECY (black) and the S&P 500's annualised real total return over the 10 years starting that January (blue; last start 2016). "
+         "Bars: real total return Jan to Jan.\nSources: Shiller ie_data.xls and monthly S&P composite data (datasets/s-and-p-500); "
+         "ECY for 2024-2026 from Shiller's formula with updated inputs.", fontsize=8, color=MUTED)
+fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(ROOT / "output/regimes/ecy_vs_returns.png", dpi=150)
+print("corr fwd10 all", round(c_all, 2), "post-1946", round(c_post, 2), "next-year", round(c_ann, 2), "last fwd10", fwd10.dropna().index[-1])
 print(e.loc[[1921, 1929, 1950, 1966, 1982, 2000, 2009, 2026]].round(2).to_dict(), round(med.iloc[-1], 2))
