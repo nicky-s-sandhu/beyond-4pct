@@ -49,7 +49,14 @@ jan = jan[jan.index.month == 1]
 jan.index = jan.index.year
 ann = (jan.shift(-1) / jan - 1) * 100                                   # Jan y -> Jan y+1
 fwd10 = ((jan.shift(-10) / jan) ** 0.1 - 1) * 100                       # Jan y -> Jan y+10, annualised
-fig, ax = plt.subplots(figsize=(13, 6.2))
+cpi = pd.read_csv(sys.argv[1], parse_dates=["Date"]).set_index("Date")["Consumer Price Index"]
+cpi = cpi[cpi.index.month == 1]
+cpi.index = cpi.index.year
+infl = (cpi.shift(-1) / cpi - 1) * 100                                 # CPI, Jan y -> Jan y+1
+sh = pd.read_csv(ROOT / "data/raw/shiller_annual.csv").set_index("year")["bills"] * 100
+dam = pd.read_csv(ROOT / "data/raw/damodaran_returns.csv").set_index("year")["tbill_3m"]
+bills = sh.combine_first(dam.loc[2023:])                               # T-bill return in year y
+fig, (ax, ax3) = plt.subplots(2, 1, figsize=(13, 9.2), sharex=True, gridspec_kw={"height_ratios": [1.6, 1]})
 ax2 = ax.twinx()
 ax2.bar(ann.index, ann, width=0.8, color=[ACCENT if v >= 0 else "#c0703a" for v in ann.fillna(0)], alpha=0.22, lw=0)
 ax2.set_ylim(-60, 60); ax2.set_ylabel("S&P 500 real return that year (bars), %", color=MUTED)
@@ -69,9 +76,18 @@ c_ann = np.corrcoef(e.loc[e.index.intersection(ann.dropna().index)], ann.loc[e.i
 ax.legend(frameon=False, fontsize=9, loc="upper right")
 ax.set_title(f"ECY tracks the next decade's stock returns (correlation {c_all:.2f}; {c_post:.2f} since 1946), not the next year's ({c_ann:.2f})",
              loc="left", fontsize=12, color=INK)
+ax3.plot(bills.index, bills, color="#2f8f5b", lw=1.8, label="3-month T-bill return (nominal)")
+ax3.plot(infl.dropna().index, infl.dropna(), color="#c0703a", lw=1.6, label="CPI inflation")
+ax3.fill_between(bills.index, bills, infl.reindex(bills.index), where=bills < infl.reindex(bills.index),
+                 color="#c0703a", alpha=0.12, lw=0, interpolate=True, label="Bills lost to inflation")
+ax3.axhline(0, color=GRID, lw=1)
+ax3.set_ylim(-16, 22); ax3.set_ylabel("% that year"); ax3.grid(axis="y", color=GRID, lw=0.6)
+ax3.legend(frameon=False, fontsize=9, loc="lower right", ncol=3)
+ax3.set_title("Cash and inflation: T-bills beat inflation in most decades, but not during the World Wars, the 1970s or the 2010s",
+              loc="left", fontsize=11, color=INK)
 fig.text(0.01, 0.01, "Lines: ECY (black) and the S&P 500's annualised real total return over the 10 years starting that January (blue; last start 2016). "
-         "Bars: real total return Jan to Jan.\nSources: Shiller ie_data.xls and monthly S&P composite data (datasets/s-and-p-500); "
-         "ECY for 2024-2026 from Shiller's formula with updated inputs.", fontsize=8, color=MUTED)
-fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig(ROOT / "output/regimes/ecy_vs_returns.png", dpi=150)
+         "Bars: real total return Jan to Jan.\nBottom: short-term rates from the Jorda-Schularick-Taylor database to 2020 (early US short rates there are sparse, hence nearly flat before 1930), "
+         "Damodaran 3-month T-bills after; CPI January to January.\nSources: Shiller ie_data.xls and monthly S&P composite data (datasets/s-and-p-500); ECY for 2024-2026 from Shiller's formula.", fontsize=8, color=MUTED)
+fig.tight_layout(rect=(0, 0.055, 1, 1)); fig.savefig(ROOT / "output/regimes/ecy_vs_returns.png", dpi=150)
 print("corr fwd10 all", round(c_all, 2), "post-1946", round(c_post, 2), "next-year", round(c_ann, 2), "last fwd10", fwd10.dropna().index[-1])
 print(e.loc[[1921, 1929, 1950, 1966, 1982, 2000, 2009, 2026]].round(2).to_dict(), round(med.iloc[-1], 2))
