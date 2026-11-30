@@ -1,0 +1,83 @@
+Yearly real returns 1882-2025: autocorrelations lag1-3 [0.01, -0.2, 0.1], Ljung-Box Q(10) p = 0.07
+In-sample, one signal at a time (1882-2025, next-year return):
+   signal  in_sample_r2_pct  slope_t
+      ecy              3.69     2.33
+  infl_1y              2.75    -2.01
+ log_cape              2.68    -1.98
+real_bill              2.26     1.81
+ infl_10y              1.19     1.31
+   log_dy              0.99     1.19
+   vol_1y              0.57     0.90
+     term              0.11     0.40
+     bill              0.07    -0.32
+     gs10              0.02    -0.16
+   ret_1y              0.01     0.10
+    d_ecy              0.00    -0.03
+
+NEXT-YEAR return, out of sample 1946-2025 (80 years):
+                          model  oos_r2_pct  clark_west_p  direction_hit_pct
+                      ecy alone        2.74          0.05              52.50
+ECY, sign- and floor-restricted        2.74          0.05              52.50
+                  infl_1y alone        1.43          0.15              46.25
+Average of one-signal forecasts        1.21          0.14              50.00
+                real_bill alone        0.95          0.14              56.25
+                   vol_1y alone        0.30          0.29              51.25
+                 infl_10y alone       -0.08          0.31              55.00
+                    d_ecy alone       -0.86          0.98              35.00
+            Lasso (all signals)       -1.04          0.42              45.00
+                   ret_1y alone       -1.27          0.96              42.50
+                          AR(1)       -1.29          0.96              40.00
+                   log_dy alone       -2.14          0.18              52.50
+            Ridge (all signals)       -2.54          0.25              47.50
+                     term alone       -2.61          0.98              45.00
+                 log_cape alone       -3.04          0.16              50.00
+                     bill alone       -5.59          0.65              48.75
+                     gs10 alone       -5.76          0.36              52.50
+    Boosted trees (all signals)      -23.26          0.47              48.75
+              All signals (OLS)      -34.44          0.33              48.75
+
+NEXT-YEAR return, out of sample 1976-2025 (50 years):
+                          model  oos_r2_pct  clark_west_p  direction_hit_pct
+                real_bill alone        1.30          0.20               54.0
+                  infl_1y alone        0.45          0.28               44.0
+                   vol_1y alone        0.02          0.40               50.0
+                 infl_10y alone       -0.17          0.35               56.0
+                    d_ecy alone       -0.47          0.98               40.0
+Average of one-signal forecasts       -0.59          0.53               46.0
+                   ret_1y alone       -0.88          0.81               44.0
+                          AR(1)       -0.88          0.81               44.0
+                     term alone       -1.49          0.78               50.0
+ECY, sign- and floor-restricted       -1.58          0.46               46.0
+                      ecy alone       -1.58          0.46               46.0
+            Lasso (all signals)       -4.20          0.88               40.0
+                     bill alone       -5.89          0.69               54.0
+            Ridge (all signals)       -6.50          0.69               42.0
+                 log_cape alone      -10.95          0.46               44.0
+                     gs10 alone      -10.99          0.57               52.0
+                   log_dy alone      -11.32          0.60               44.0
+    Boosted trees (all signals)      -34.18          0.85               42.0
+              All signals (OLS)      -43.27          0.77               42.0
+
+NEXT-10-YEAR return (annualised), out of sample 1946-2016 start years (overlapping windows: p-values overstated):
+                          model  oos_r2_pct  clark_west_p  direction_hit_pct
+                      ecy alone       30.97          0.00              74.65
+ECY, sign- and floor-restricted       30.97          0.00              74.65
+                 log_cape alone       16.04          0.00              61.97
+                 infl_10y alone       13.17          0.00              57.75
+            Lasso (all signals)        7.98          0.02              54.93
+    Boosted trees (all signals)        7.10          0.00              63.38
+                real_bill alone        3.47          0.05              63.38
+                  infl_1y alone        2.31          0.09              56.34
+Average of one-signal forecasts        2.25          0.12              52.11
+                   vol_1y alone       -1.13          0.95              56.34
+                   ret_1y alone       -1.60          0.65              47.89
+                    d_ecy alone       -2.68          0.61              46.48
+                     term alone       -3.66          0.03              61.97
+                   log_dy alone      -11.27          0.01              54.93
+            Ridge (all signals)      -20.71          0.37              46.48
+                     bill alone     -168.97          0.99              42.25
+                     gs10 alone     -177.46          1.00              33.80
+              All signals (OLS)     -254.08          0.37              40.85
+signals available for Jan 2026: ['ecy', 'log_cape', 'log_dy', 'gs10', 'bill', 'term', 'real_bill', 'infl_1y', 'infl_10y', 'ret_1y', 'vol_1y', 'd_ecy']
+
+January 2026 forecasts (real, log, %): {'historical mean': np.float64(6.8), 'ECY alone': np.float64(4.3), 'average of one-signal': np.float64(5.7), '10y: ECY alone': np.float64(4.6), '10y: historical mean': np.float64(6.6)}
