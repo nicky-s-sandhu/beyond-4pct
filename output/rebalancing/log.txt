@@ -1,0 +1,32 @@
+40/40/20 value/growth/bonds, 1927-2025, no withdrawals:
+                                     rule  real_cagr   vol  max_drawdown  rebalances_per_year
+                           No rebalancing       7.24 16.25        -68.52                 0.00
+      Calendar: annual (the model so far)       6.64 15.18        -69.74                 1.00
+                      Calendar: quarterly       6.66 15.39        -70.75                 4.00
+                        Calendar: monthly       6.53 15.32        -71.31                12.00
+  Opportunistic: 20% bands, monthly looks       6.77 15.39        -70.06                 0.81
+Opportunistic: 20% bands, quarterly looks       6.80 15.33        -69.22                 0.62
+  Opportunistic: 10% bands, monthly looks       6.66 15.33        -71.02                 2.01
+  Opportunistic: 25% bands, monthly looks       6.81 15.39        -69.59                 0.57
+80% stocks (40 value / 40 growth / 20 bonds) | No rebalancing {'rate': 6.19, 'ce': 4.79, 'ran_out_at_6.5': np.float64(3.2), 'typ_1_10': 6.13, 'median_final': 192.31, 'trades_per_year': np.float64(0.0)}
+80% stocks (40 value / 40 growth / 20 bonds) | Calendar: annual (the model so far) {'rate': 6.37, 'ce': 4.92, 'ran_out_at_6.5': np.float64(2.38), 'typ_1_10': 6.28, 'median_final': 159.91, 'trades_per_year': np.float64(0.0)}
+80% stocks (40 value / 40 growth / 20 bonds) | Calendar: quarterly {'rate': 6.38, 'ce': 4.93, 'ran_out_at_6.5': np.float64(2.28), 'typ_1_10': 6.3, 'median_final': 160.11, 'trades_per_year': np.float64(0.0)}
+80% stocks (40 value / 40 growth / 20 bonds) | Calendar: monthly {'rate': 6.27, 'ce': 4.83, 'ran_out_at_6.5': np.float64(2.86), 'typ_1_10': 6.18, 'median_final': 157.7, 'trades_per_year': np.float64(0.0)}
+80% stocks (40 value / 40 growth / 20 bonds) | Opportunistic: 20% bands, monthly looks {'rate': 6.37, 'ce': 4.94, 'ran_out_at_6.5': np.float64(2.22), 'typ_1_10': 6.28, 'median_final': 168.8, 'trades_per_year': np.float64(0.79)}
+80% stocks (40 value / 40 growth / 20 bonds) | Opportunistic: 20% bands, quarterly looks {'rate': 6.49, 'ce': 5.0, 'ran_out_at_6.5': np.float64(2.02), 'typ_1_10': 6.4, 'median_final': 162.98, 'trades_per_year': np.float64(0.59)}
+80% stocks (40 value / 40 growth / 20 bonds) | Opportunistic: 10% bands, monthly looks {'rate': 6.34, 'ce': 4.9, 'ran_out_at_6.5': np.float64(2.42), 'typ_1_10': 6.25, 'median_final': 163.85, 'trades_per_year': np.float64(1.98)}
+80% stocks (40 value / 40 growth / 20 bonds) | Opportunistic: 25% bands, monthly looks {'rate': 6.41, 'ce': 4.95, 'ran_out_at_6.5': np.float64(2.26), 'typ_1_10': 6.32, 'median_final': 168.96, 'trades_per_year': np.float64(0.55)}
+ECY stock/bond rule, stocks half value, half growth | No rebalancing {'rate': 6.36, 'ce': 4.84, 'ran_out_at_6.5': np.float64(2.42), 'typ_1_10': 6.24, 'median_final': 157.82, 'trades_per_year': np.float64(0.0)}
+ECY stock/bond rule, stocks half value, half growth | Calendar: annual (the model so far) {'rate': 7.25, 'ce': 5.6, 'ran_out_at_6.5': np.float64(0.62), 'typ_1_10': 7.01, 'median_final': 167.8, 'trades_per_year': np.float64(0.0)}
+ECY stock/bond rule, stocks half value, half growth | Calendar: quarterly {'rate': 7.21, 'ce': 5.57, 'ran_out_at_6.5': np.float64(0.7), 'typ_1_10': 6.98, 'median_final': 167.06, 'trades_per_year': np.float64(0.0)}
+ECY stock/bond rule, stocks half value, half growth | Calendar: monthly {'rate': 7.16, 'ce': 5.52, 'ran_out_at_6.5': np.float64(0.8), 'typ_1_10': 6.93, 'median_final': 163.93, 'trades_per_year': np.float64(0.0)}
+ECY stock/bond rule, stocks half value, half growth | Opportunistic: 20% bands, monthly looks {'rate': 7.25, 'ce': 5.6, 'ran_out_at_6.5': np.float64(0.68), 'typ_1_10': 7.01, 'median_final': 169.23, 'trades_per_year': np.float64(0.28)}
+ECY stock/bond rule, stocks half value, half growth | Opportunistic: 20% bands, quarterly looks {'rate': 7.27, 'ce': 5.62, 'ran_out_at_6.5': np.float64(0.66), 'typ_1_10': 7.03, 'median_final': 168.36, 'trades_per_year': np.float64(0.22)}
+ECY stock/bond rule, stocks half value, half growth | Opportunistic: 10% bands, monthly looks {'rate': 7.22, 'ce': 5.57, 'ran_out_at_6.5': np.float64(0.68), 'typ_1_10': 6.99, 'median_final': 165.41, 'trades_per_year': np.float64(1.06)}
+ECY stock/bond rule, stocks half value, half growth | Opportunistic: 25% bands, monthly looks {'rate': 7.25, 'ce': 5.6, 'ran_out_at_6.5': np.float64(0.68), 'typ_1_10': 7.01, 'median_final': 168.7, 'trades_per_year': np.float64(0.15)}
+1928-1976 | No rebalancing {'rate': 5.24, 'ce': 3.94, 'trades_per_year': np.float64(0.0)}
+1928-1976 | Calendar: annual (the model so far) {'rate': 5.31, 'ce': 4.06, 'trades_per_year': np.float64(0.0)}
+1928-1976 | Opportunistic: 20% bands, monthly looks {'rate': 5.43, 'ce': 4.13, 'trades_per_year': np.float64(0.91)}
+1977-2025 | No rebalancing {'rate': 8.06, 'ce': 6.2, 'trades_per_year': np.float64(0.0)}
+1977-2025 | Calendar: annual (the model so far) {'rate': 8.28, 'ce': 6.26, 'trades_per_year': np.float64(0.0)}
+1977-2025 | Opportunistic: 20% bands, monthly looks {'rate': 8.29, 'ce': 6.29, 'trades_per_year': np.float64(0.65)}
